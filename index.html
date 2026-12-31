@@ -1,854 +1,1005 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>김현우 | 슬롯 게임 기획 경력 기술서</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Noto Sans KR', 'Inter', sans-serif;
-            background-color: #111827; /* bg-gray-900 */
-        }
-        .hero-bg {
-            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-        }
-        .card-bg {
-            background-color: rgba(31, 41, 55, 0.5); /* bg-gray-800 with opacity */
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .modal-bg {
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-        }
-        .tag {
-            background-color: #374151; /* bg-gray-700 */
-            color: #FBBF24; /* text-amber-400 */
-        }
-        .section-title {
-            color: #FBBF24; /* text-amber-400 */
-        }
-        .smooth-scroll {
-            scroll-behavior: smooth;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="김현우 슬롯 게임 기획 경력기술서">
+<title>김현우 | 슬롯 게임 기획 경력기술서</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink:#18343c;
+  --green:#146d5e;
+  --pale:#eaf4f0;
+  --line:#d9e4e4;
+  --muted:#536971;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+  margin:0;
+  background:#f7faf9;
+  color:var(--ink);
+  font:16px/1.65 'Noto Sans KR',sans-serif;
+  word-break:keep-all;
+}
+button,select {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+a:hover {color:var(--green)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible {
+  outline:3px solid #56a493;
+  outline-offset:3px;
+}
+[hidden] {display:none!important}
+.wrap {max-width:1130px;margin:auto;padding:0 24px}
+.skip {position:absolute;left:-10000px}
+.skip:focus {left:12px;top:12px;z-index:9;background:white;padding:8px}
+
+.top {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+.top .wrap {
+  display:flex;
+  align-items:center;
+  gap:28px;
+  min-height:66px;
+}
+.brand {font-size:20px;font-weight:800;white-space:nowrap}
+.brand b {color:var(--green)}
+nav {display:flex;gap:23px;margin-left:auto;font-size:14px;font-weight:700}
+nav a {white-space:nowrap}
+.print {
+  background:white;
+  border:1px solid #a8bcba;
+  border-radius:6px;
+  padding:7px 12px;
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.hero {
+  background:linear-gradient(115deg,#eaf4ef,#f4f8f7);
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap {
+  display:grid;
+  grid-template-columns:1.5fr .8fr;
+  gap:54px;
+  align-items:center;
+  padding-top:58px;
+  padding-bottom:58px;
+}
+.kicker {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:var(--green);
+  margin:0 0 13px;
+}
+.hero h1 {
+  font-size:clamp(32px,4vw,50px);
+  letter-spacing:-.055em;
+  line-height:1.26;
+  margin:0 0 20px;
+}
+.hero h1 em {font-style:normal;color:var(--green)}
+.hero p {max-width:640px;color:#455d65;margin:0}
+.hero-tags {display:flex;gap:7px;flex-wrap:wrap;margin-top:23px}
+.hero-tags span {
+  padding:5px 10px;
+  border:1px solid #bed6cc;
+  border-radius:4px;
+  background:#f6fbf8;
+  color:#245e53;
+  font-size:13px;
+  font-weight:700;
+}
+.stat {
+  background:#193f43;
+  color:#fff;
+  border-radius:12px;
+  padding:26px;
+  box-shadow:0 12px 26px #234d4c1a;
+}
+.stat small {color:#b9d8d0;font-weight:700;letter-spacing:.09em}
+.stat strong {
+  display:block;
+  margin:7px 0;
+  font-size:31px;
+  line-height:1.25;
+  letter-spacing:-.04em;
+}
+.stat p {color:#daece5;font-size:14px}
+.stat hr {border:0;border-top:1px solid #587777;margin:17px 0}
+.stat .counts {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat .counts b {font-size:25px;display:block}
+.stat .counts span {font-size:13px;color:#d7e9e4}
+
+main>.wrap {padding-top:30px}
+section {scroll-margin-top:85px;margin:0 0 66px}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin:0 0 20px;
+  gap:20px;
+}
+.section-head h2 {font-size:29px;letter-spacing:-.04em;margin:0;line-height:1.25}
+.section-head p {color:var(--muted);font-size:14px;margin:0}
+
+.requirements {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.req,.case,.job,.skill,.project {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.req {padding:21px}
+.req .label {
+  display:block;
+  color:var(--green);
+  font-weight:800;
+  font-size:13px;
+  margin-bottom:8px;
+}
+.req h3 {font-size:19px;line-height:1.35;margin:0 0 9px;letter-spacing:-.03em}
+.req p {font-size:14px;color:var(--muted);margin:0 0 10px}
+.req a {font-size:13px;color:var(--green);font-weight:800}
+.verify {
+  display:inline-block;
+  background:#fff2e9;
+  border:1px solid #f0d1b6;
+  color:#855028;
+  font-size:12px;
+  border-radius:4px;
+  padding:2px 7px;
+  font-weight:700;
+}
+
+.jobs {display:grid}
+.job {
+  display:grid;
+  grid-template-columns:175px 205px 1fr;
+  gap:22px;
+  border-radius:0;
+  border-bottom:0;
+  padding:20px 22px;
+}
+.job:first-child {border-radius:9px 9px 0 0;background:#f1faf6}
+.job:last-child {border-radius:0 0 9px 9px;border-bottom:1px solid var(--line)}
+.job time {font-size:14px;font-weight:700;color:#476069}
+.job h3 {font-size:20px;margin:0;line-height:1.2}
+.job small {color:#678087;font-size:12px;font-weight:700}
+.job p {font-size:14px;margin:0;color:#485f67}
+.job p b {color:#203c45}
+
+.cases {display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.case {overflow:hidden}
+.case .cover {position:relative;height:210px;background:#173c41}
+.case img {width:100%;height:100%;object-fit:cover}
+.case .cover a {
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  background:#143d41;
+  color:white;
+  padding:7px 12px;
+  border-radius:4px;
+  font-size:13px;
+}
+.case .body {padding:22px}
+.pill {
+  background:#e3f2ea;
+  color:#165c4d;
+  border-radius:4px;
+  padding:4px 8px;
+  font-size:12px;
+  font-weight:700;
+}
+.case h3 {font-size:24px;margin:10px 0 4px;line-height:1.3}
+.case .sub {color:var(--green);font-weight:700;margin:0 0 16px}
+.case dl {display:grid;grid-template-columns:75px 1fr;gap:8px 10px;font-size:14px;margin:0}
+.case dt {font-weight:800}
+.case dd {margin:0;color:#4a626a}
+.case button {
+  border:0;
+  background:transparent;
+  color:var(--green);
+  font-weight:800;
+  padding:17px 0 0;
+}
+
+.filters {display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+.filters button,.filters select {
+  border:1px solid #bad0c9;
+  background:#fff;
+  border-radius:5px;
+  padding:7px 11px;
+  font-size:13px;
+  color:#2c584f;
+}
+.filters button.active {
+  background:#e0f0e8;
+  border-color:#83b6a2;
+  font-weight:800;
+}
+.filters select {margin-left:auto}
+
+.projects {display:grid;gap:9px}
+.project {overflow:hidden}
+.project summary {
+  display:grid;
+  grid-template-columns:minmax(180px,1.3fr) minmax(200px,1.5fr) 75px 85px 18px;
+  gap:12px;
+  align-items:center;
+  padding:16px;
+  list-style:none;
+  cursor:pointer;
+}
+.project summary::-webkit-details-marker {display:none}
+.project summary:hover,.project[open] summary {background:#f0f8f4}
+.project summary::after {
+  content:"+";
+  font-size:24px;
+  color:var(--green);
+  line-height:1;
+}
+.project[open] summary::after {content:"−"}
+.project strong {display:block;font-size:16px}
+.project small {display:block;color:#687d84;font-size:12px}
+.project .system {font-size:14px;color:#496169}
+.project .vol {font-size:13px;color:#5c7078}
+.project .status {
+  font-size:12px;
+  font-weight:700;
+  color:#1c6654;
+  background:#e4f1e9;
+  padding:4px 7px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.project .status.made {background:#ebeff1;color:#526674}
+.detail {
+  border-top:1px solid var(--line);
+  padding:17px 20px;
+  background:#fafdfb;
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:24px;
+}
+.detail p {margin:0;color:#4c6369;font-size:14px}
+.detail h4 {margin:0 0 5px;font-size:14px;color:var(--green)}
+.detail ul {margin:0;padding-left:20px;color:#3a565e;font-size:14px}
+.detail a {color:var(--green);font-size:13px;font-weight:700}
+#resultCount {color:var(--muted);font-size:13px;text-align:right}
+#empty {padding:25px;text-align:center;color:var(--muted)}
+
+.skills {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skill {padding:22px}
+.skill h3 {margin:0 0 5px;font-size:18px}
+.skill p {margin:0 0 10px;color:#536971;font-size:14px}
+.skill ul {margin:0;padding-left:20px;font-size:14px}
+.end {
+  padding:22px 0 36px;
+  border-top:1px solid var(--line);
+  color:#5c7178;
+  font-size:13px;
+}
+
+@media(max-width:800px) {
+  .wrap {padding:0 16px}
+  .top .wrap {flex-wrap:wrap;gap:5px 12px;padding-top:9px}
+  nav {
+    order:3;
+    width:100%;
+    height:42px;
+    justify-content:space-between;
+    margin:0;
+    gap:6px;
+    overflow:auto;
+  }
+  nav a {font-size:13px}
+  .print {margin-left:auto}
+  .hero .wrap {
+    grid-template-columns:1fr;
+    gap:20px;
+    padding-top:32px;
+    padding-bottom:30px;
+  }
+  .hero h1 {font-size:33px}
+  .stat {padding:20px}
+  .requirements,.cases,.skills {grid-template-columns:1fr}
+  .job {grid-template-columns:1fr 1fr;gap:5px 14px}
+  .job p {grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+  .project summary {grid-template-columns:1fr auto 16px;gap:4px 8px;padding:13px}
+  .project summary strong {grid-column:1}
+  .project .status {grid-column:2;grid-row:1}
+  .project summary::after {grid-column:3;grid-row:1}
+  .project .system {grid-column:1;grid-row:2}
+  .project .vol {grid-column:2/4;grid-row:2;text-align:right}
+  .detail {grid-template-columns:1fr}
+  .filters select {margin-left:0}
+  .section-head {align-items:start;flex-direction:column;gap:4px}
+  .section-head h2 {font-size:25px}
+}
+@media print {
+  @page {size:A4;margin:12mm}
+  body {background:white;font-size:10pt}
+  .top,.filters,.case .cover a,.case button {display:none!important}
+  .wrap {max-width:none;padding:0}
+  .hero {background:white}
+  .hero .wrap {
+    grid-template-columns:1.5fr 1fr;
+    padding:0 0 5mm;
+    gap:7mm;
+  }
+  .hero h1 {font-size:24pt}
+  .stat {
+    background:white;
+    color:var(--ink);
+    border:1px solid var(--line);
+    box-shadow:none;
+    padding:4mm;
+  }
+  .stat p,.stat small,.stat .counts span {color:#3d5b60}
+  .stat strong {font-size:18pt}
+  main>.wrap {padding-top:5mm}
+  section {margin-bottom:8mm}
+  .section-head h2 {font-size:17pt}
+  .requirements {grid-template-columns:repeat(3,1fr)}
+  .req {padding:3mm;break-inside:avoid}
+  .job {grid-template-columns:37mm 40mm 1fr;break-inside:avoid;padding:2mm}
+  .job p {grid-column:auto;border:0;padding:0}
+  .cases,.skills {grid-template-columns:repeat(2,1fr)}
+  .case,.skill,.project {break-inside:avoid}
+  .case .cover {height:31mm}
+  .case .body {padding:3mm}
+  .case h3 {font-size:14pt}
+  .project {margin-bottom:2mm}
+  .project summary {
+    grid-template-columns:1.2fr 1.5fr 18mm 20mm;
+    gap:2mm;
+    padding:2mm;
+  }
+  .project summary::after {display:none}
+  .project .system,.project .vol,.project .status,.detail {font-size:8pt}
+  .detail {grid-template-columns:1fr 1.4fr;padding:2mm}
+  .detail p,.detail ul {font-size:8pt}
+}
+</style>
 </head>
-<body class="text-gray-200">
+<body>
 
-    <!-- Header -->
-    <header class="bg-gray-900/80 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-800">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-white">
-                김현우 <span class="text-amber-400">경력 기술서</span>
-            </a>
-            <nav class="hidden md:flex space-x-8">
-                <a href="#about" class="hover:text-amber-400 transition-colors duration-300">소개</a>
-                <a href="#projects" class="hover:text-amber-400 transition-colors duration-300">프로젝트</a>
-                <a href="#portfolio" class="hover:text-amber-400 transition-colors duration-300">포트폴리오</a>
-                <a href="#skills" class="hover:text-amber-400 transition-colors duration-300">보유 기술</a>
-            </nav>
-            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
-            <a href="#about" class="block py-2 hover:text-amber-400 transition-colors duration-300">소개</a>
-            <a href="#projects" class="block py-2 hover:text-amber-400 transition-colors duration-300">프로젝트</a>
-            <a href="#portfolio" class="block py-2 hover:text-amber-400 transition-colors duration-300">포트폴리오</a>
-            <a href="#skills" class="block py-2 hover:text-amber-400 transition-colors duration-300">보유 기술</a>
-        </div>
-    </header>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-    <main class="pt-20">
-        <!-- Hero Section -->
-        <section id="home" class="hero-bg min-h-screen flex items-center">
-            <div class="container mx-auto px-6 text-center">
-                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-4">
-                    숫자의 논리와 이야기의 즐거움을 엮어
-                </h1>
-                <h2 class="text-3xl md:text-5xl font-bold text-amber-400 mb-8">
-                    몰입감 있는 슬롯 경험을 만듭니다
-                </h2>
-                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12">
-                    탄탄한 수학적 설계 위에 창의적인 테마를 더하여, 플레이어와 오랫동안 함께할 수 있는 재미를 만드는 일에 보람을 느낍니다.
-                </p>
-                <a href="#projects" class="bg-amber-500 text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-amber-400 transition-all duration-300 transform hover:scale-105">
-                    프로젝트 보기
-                </a>
-            </div>
-        </section>
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand">김현우<b>.</b></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#requirements">제출 항목</a>
+      <a href="#career">경력</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#skills">역량</a>
+    </nav>
+    <button class="print" type="button" id="print">인쇄 / PDF</button>
+  </div>
+</header>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 md:py-32 bg-gray-900">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto text-center md:text-left">
-                    <h2 class="text-3xl font-bold mb-4 section-title">ABOUT ME</h2>
-                    <h3 class="text-4xl font-bold text-white mb-6">안녕하세요, 슬롯 기획자 김현우입니다.</h3>
-                    <p class="text-gray-400 mb-4 leading-relaxed">
-                        플레이어에게 새로운 즐거움을 선사하는 슬롯을 만들기 위해, 숫자의 논리와 이야기의 재미를 엮어내는 기획자입니다. 다년간의 경험을 통해 슬롯 게임의 핵심인 수학적 밸런싱과 플레이어의 기대를 뛰어넘는 창의적인 콘텐츠 기획 역량을 길렀습니다.
-                    </p>
-                    <p class="text-gray-400 mb-8 leading-relaxed">
-                        RTP, 변동성 등 핵심 지표를 정교하게 설계하여 비즈니스 목표를 달성하는 동시에, 독창적인 테마와 아트, 사운드가 어우러진 매력적인 게임을 만드는 것에 큰 보람을 느낍니다. 데이터 기반의 분석과 시장 트렌드 연구를 통해 끊임없이 발전하고자 노력합니다.
-                    </p>
-                    
-                    <!-- Career Section -->
-                    <div class="mt-12">
-                        <h3 class="text-2xl font-bold text-white mb-6">경력 사항</h3>
-                        <div class="relative border-l-2 border-gray-700 pl-8 space-y-10">
-                            <!-- Career Item 3 -->
-                            <div class="relative">
-                                <div class="absolute w-4 h-4 bg-amber-400 rounded-full -left-[39px] top-1 border-4 border-gray-900"></div>
-                                <p class="text-sm text-gray-500 mb-1">2023.09 - 현재</p>
-                                <h4 class="text-xl font-bold text-white flex items-center">
-                                    NHN (PEBBLE CITY CASINO)
-                                    <span class="ml-3 bg-amber-500 text-gray-900 text-xs font-bold px-2 py-0.5 rounded">공채</span>
-                                </h4>
-                                <ul class="mt-2 text-gray-400 list-disc list-inside space-y-1">
-                                    <li>글로벌 소프트 런칭 및 라이브 서비스 경험</li>
-                                    <li>슬롯 기획</li>
-                                </ul>
-                            </div>
-                            <!-- Career Item 2 -->
-                            <div class="relative">
-                                <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[39px] top-1 border-4 border-gray-900"></div>
-                                <p class="text-sm text-gray-500 mb-1">2022.08 - 2023.08</p>
-                                <h4 class="text-xl font-bold text-white">모카트리 (GOLDWING CASINO)</h4>
-                                <ul class="mt-2 text-gray-400 list-disc list-inside space-y-1">
-                                    <li>국내/글로벌 라이브 서비스 경험</li>
-                                    <li>웹보드 앱 메타 기획</li>
-                                    <li>슬롯 기획</li>
-                                </ul>
-                            </div>
-                            <!-- Career Item 1 -->
-                            <div class="relative">
-                                <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[39px] top-1 border-4 border-gray-900"></div>
-                                <p class="text-sm text-gray-500 mb-1">2021.04 - 2022.05</p>
-                                <h4 class="text-xl font-bold text-white">다인크레스트 (JACKPOT CREST)</h4>
-                                <ul class="mt-2 text-gray-400 list-disc list-inside">
-                                    <li>소셜 카지노 앱 메타 기획</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-20 md:py-32 bg-gray-800/50">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold mb-2 section-title">PROJECTS</h2>
-                    <p class="text-lg text-gray-400">제가 기획하고 제작에 참여한 슬롯 게임들입니다.</p>
-                </div>
-                
-                <!-- Launched Projects -->
-                <h3 class="text-2xl font-bold text-white mb-6 text-center md:text-left">런칭 완료</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Project Card 1: BUMBLE BEE RUSH -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full" onmouseenter="playPreview('project1')" onmouseleave="stopPreview('project1')">
-                        <div class="relative h-48 flex-shrink-0">
-                            <img id="img-project1" src="https://img.youtube.com/vi/HomTNStLjoo/hqdefault.jpg" alt="Bumble Bee Rush 게임 이미지" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
-                            <div id="video-container-project1" class="absolute inset-0 w-full h-full"></div>
-                            <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project1')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">BUMBLE BEE RUSH</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#꿀벌</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#케스케이딩</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#멀티와일드</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">꿀벌 테마의 케스케이딩 슬롯입니다. 연쇄 히트 시 배수가 계속 상승하고 사라지지 않는 '바닥 배수' 시스템을, 벌집에 꿀이 차오르는 테마로 시각화하여 연속적인 당첨의 재미를 극대화했습니다.</p>
-                            </div>
-                            <button onclick="openModal('project1')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 2: FIRE VS ICE DEVILS -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full" onmouseenter="playPreview('project2')" onmouseleave="stopPreview('project2')">
-                        <div class="relative h-48 flex-shrink-0">
-                             <img id="img-project2" src="https://img.youtube.com/vi/g0y0TdRhulo/hqdefault.jpg" alt="Fire vs Ice Devils 게임 이미지" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
-                             <div id="video-container-project2" class="absolute inset-0 w-full h-full"></div>
-                             <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project2')">
-                                 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                             <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">FIRE VS ICE DEVILS</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#꼬마악마</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#양방향</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#배수와일드</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">불과 얼음 악마의 대립을 테마로 한 양방향 슬롯. 1, 5릴의 와일드 배수가 상승하는 규칙을 대립 구도로 시각화하고, 양방향 스탑의 기대감을 높이기 위해 릴 스탑 순서를 가운데가 가장 나중에 멈추도록 조정하여 긴장감을 극대화했습니다.</p>
-                            </div>
-                             <button onclick="openModal('project2')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 11: ZEUS LIGHTNING STRIKE -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="relative h-48 flex-shrink-0">
-                            <img id="img-project11" src="https://placehold.co/600x400/1f2937/fbbd24?text=Zeus" alt="ZEUS LIGHTNING STRIKE 게임 이미지" class="absolute inset-0 w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project11')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">ZEUS LIGHTNING STRIKE</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#제우스</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#케스케이딩</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#멀티플라이</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">제우스의 번개와 함께 터지는 연쇄 히트의 짜릿함을 담은 케스케이딩 슬롯입니다. 프리스핀 중 특정 조건을 달성하면 심볼 배수가 활성화되고, 연속 히트 시 발동하는 번개 피처를 통해 높은 보상에 대한 기대감을 극대화했습니다.</p>
-                            </div>
-                            <button onclick="openModal('project11')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 12: BOOK OF PHARAOH -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="relative h-48 flex-shrink-0">
-                            <img id="img-project12" src="https://placehold.co/600x400/1f2937/fbbd24?text=Pharaoh" alt="BOOK OF PHARAOH 게임 이미지" class="absolute inset-0 w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project12')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">BOOK OF PHARAOH</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#이집트</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#확장심볼</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#잭팟보너스</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">고대 이집트 테마의 슬롯으로, 프리스핀에서 선택된 확장 심볼을 통해 큰 보상을 노릴 수 있습니다. 프리스핀에 진입할 때마다 컬렉션 게이지가 채워지며, 이를 모두 채우면 더욱 강력한 '슈퍼 프리스핀'이 발동되어 잭팟의 기대감을 선사합니다.</p>
-                            </div>
-                            <button onclick="openModal('project12')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 4: GREAT BUFFALO RUSH -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full" onmouseenter="playPreview('project4')" onmouseleave="stopPreview('project4')">
-                         <div class="relative h-48 flex-shrink-0">
-                            <img id="img-project4" src="https://img.youtube.com/vi/N36RJA-9eO4/hqdefault.jpg" alt="Great Buffalo Rush 게임 이미지" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
-                             <div id="video-container-project4" class="absolute inset-0 w-full h-full"></div>
-                             <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project4')">
-                                 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">GOLDWING CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">GREAT BUFFALO RUSH</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#버팔로</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#하이심볼변환</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">특수 심볼 등장 시 하이 심볼이 버팔로 심볼로 변경되어, 큰 히트에 대한 기대감을 점진적으로 높여주는 슬롯입니다.</p>
-                            </div>
-                             <button onclick="openModal('project4')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 3: CAPTAIN TREASURE -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full" onmouseenter="playPreview('project3')" onmouseleave="stopPreview('project3')">
-                         <div class="relative h-48 flex-shrink-0">
-                            <img id="img-project3" src="https://img.youtube.com/vi/GmSUWaL804c/hqdefault.jpg" alt="Captain Treasure 게임 이미지" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
-                             <div id="video-container-project3" class="absolute inset-0 w-full h-full"></div>
-                             <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="openModal('project3')">
-                                 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">GOLDWING CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">CAPTAIN TREASURE</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#해적</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#팟</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#보물상자</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">해적 테마의 팟 시스템 슬롯. 스핀을 통해 보물상자에 금화를 누적하고, 랜덤 확률로 상자를 열어 모든 금화를 획득하는 짜릿함을 경험할 수 있습니다.</p>
-                            </div>
-                             <button onclick="openModal('project3')" class="w-full bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Upcoming Projects -->
-                <h3 class="text-2xl font-bold text-white mb-6 mt-16 text-center md:text-left">제작 완료</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Project Card 5 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">BIG CHEESE BONANZA</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#도둑</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#쥐</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#콜렉트</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">도둑쥐가 등장하여 치즈를 훔쳐 윈을 획득하는 슬롯입니다. 특히 프리스핀에서는 쥐가 더 많은 치즈를 훔칠 수 있어 큰 보상에 대한 기대감을 높여줍니다.</p>
-                            </div>
-                            <button onclick="openModal('project5')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                     <!-- Project Card 6 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">WANTED OUTLAWS</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#서부</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#현상금</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#링크게임</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#배수디스크</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">서부 현상금을 테마로 한 슬롯. 베이스 게임에서 배수를 쌓고, 링크 게임에서 열을 채워 배수를 획득합니다. 링크 게임 중 현상수배범을 체포하여 높은 보상을 획득하는 재미를 더했습니다.</p>
-                            </div>
-                            <button onclick="openModal('project6')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 7 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">CLOWN COIN</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#광대</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#서커스</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#코인</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#픽</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">코인을 통해 크레딧을 획득하거나 픽 보너스로 잭팟에 도전할 수 있습니다. 프리스핀에서는 더 많은 코인을 획득할 수 있습니다.</p>
-                            </div>
-                            <button onclick="openModal('project7')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 8 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">TRIPLE STAR</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#클래식</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#와일드</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#애니콤비네이션</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">클래식 슬롯의 단순함에 강력한 한 방을 더했습니다. 상위 심볼 또는 와일드 3종 당첨 시 100배 이상의 높은 보상을 경험할 수 있으며, 와일드 조합을 통해 일반 심볼 당첨의 재미도 놓치지 않도록 설계했습니다.</p>
-                            </div>
-                            <button onclick="openModal('project8')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 9 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">BINGOING!</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#농장</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#부활절</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#빙고</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#프리스핀</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">스핀을 통해 빙고볼을 획득하여 보드를 채우고, 빙고를 완성하면 특별 보상을 획득하는 슬롯입니다. 프리스핀에서는 빙고 완성을 돕는 특수 심볼이 등장하여 재미를 더합니다.</p>
-                            </div>
-                            <button onclick="openModal('project9')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                    <!-- Project Card 10 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <p class="text-xs text-gray-500 mb-1">PEBBLE CITY CASINO</p>
-                                <h3 class="text-xl font-bold text-white mb-2">MEGA 3 TOAD POT</h3>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#개구리</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#3POT</span>
-                                    <span class="tag text-xs font-semibold px-2 py-1 rounded-full">#링크게임</span>
-                                </div>
-                                <p class="text-sm text-gray-400 mb-4">멀티 릴 링크 게임, 최종 정산 배수, 휠 보너스 등 다채로운 보너스 조합을 통해 매번 새로운 경험을 제공하는 슬롯입니다.</p>
-                            </div>
-                            <button onclick="openModal('project10')" class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors duration-300 mt-auto">상세 보기</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="py-20 md:py-32 bg-gray-900">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold mb-2 section-title">PORTFOLIO</h2>
-                    <p class="text-lg text-gray-400">기획 역량을 보여주는 문서 샘플입니다.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Portfolio Card 1 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <h3 class="text-xl font-bold text-white mb-2">AI를 활용한 제안서</h3>
-                                <p class="text-sm text-gray-400 mb-4">생성형 AI를 활용하여 신규 슬롯 게임의 콘셉트 제안서를 효율적으로 작성합니다. 시장 분석, 테마 아이디어, 핵심 피처 등을 구조화하여 만든 제안서.</p>
-                            </div>
-                            <a href="https://docs.google.com/document/d/1go4bYQA7O2QDvmodotLRA526og5c43VhbCKQYFXaTwM/edit?tab=t.0#heading=h.egnu13iuein" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">PDF 보기</a>
-                        </div>
-                    </div>
-                    <!-- Portfolio Card 2 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <h3 class="text-xl font-bold text-white mb-2">슬롯 게임 기획서</h3>
-                                <p class="text-sm text-gray-400 mb-4">AI를 활용하여 만든 제안서를 상세하게 작성한 기획서.</p>
-                            </div>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">PDF 보기</a>
-                        </div>
-                    </div>
-                    <!-- Portfolio Card 3 -->
-                    <div class="card-bg rounded-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300 shadow-lg h-full">
-                        <div class="p-6 flex flex-col flex-grow">
-                            <div class="flex-grow">
-                                <h3 class="text-xl font-bold text-white mb-2">슬롯 매쓰 설계 문서</h3>
-                                <p class="text-sm text-gray-400 mb-4">슬롯의 변동성과 재미를 높이기 위한 매쓰 설계 문서.</p>
-                            </div>
-                            <a href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-400 transition-colors duration-300 mt-auto">PDF 보기</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Skills Section -->
-        <section id="skills" class="py-20 md:py-32 bg-gray-800/50">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold mb-2 section-title">SKILLS</h2>
-                    <p class="text-lg text-gray-400">슬롯 게임 기획을 위한 핵심 역량입니다.</p>
-                </div>
-                <div class="max-w-4xl mx-auto">
-                    <div class="mb-10">
-                        <h3 class="text-2xl font-bold text-white mb-4">게임 기획</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">콘셉트 및 테마 기획</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">슬롯 시스템 기획</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">게임 규칙 로직 설계</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">시뮬레이션 로직 설계</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">매쓰 설계</span>
-                        </div>
-                    </div>
-                    <div class="mb-10">
-                        <h3 class="text-2xl font-bold text-white mb-4">수학 및 밸런싱</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">RTP 설계</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">변동성 조절</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">페이테이블 제작</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">확률 및 통계 분석</span>
-                        </div>
-                    </div>
-                    <div class="mb-10">
-                        <h3 class="text-2xl font-bold text-white mb-4">도구 및 협업</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">MS Excel (고급)</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">Jira/Confluence 기반 협업</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">애자일 스프린트 관리</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">프로젝트 문서화</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">Unity</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">SourceTree</span>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold text-white mb-4">AI 활용</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">ChatGPT</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">Gemini</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">Claude</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">NotebookLM</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">제안서 및 기획서 작성</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">심볼 이미지 생성</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">슬롯 시장 분석</span>
-                            <span class="bg-gray-700 text-gray-200 text-md font-medium px-4 py-2 rounded-lg">슬롯 매쓰 모델 분석</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800">
-        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
-            &copy; 2025 김현우. All Rights Reserved.
-        </div>
-    </footer>
-    
-    <!-- Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 items-center justify-center hidden modal-bg">
-        <div id="modal-content" class="bg-gray-800 rounded-lg shadow-2xl w-11/12 md:w-2/3 lg:w-1/2 max-h-[90vh] overflow-y-auto relative">
-            <!-- Modal content will be injected here -->
-        </div>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">GAME DESIGNER · CAREER PORTFOLIO</p>
+      <h1>슬롯의 <em>규칙과 밸런스</em>를<br>플레이 경험으로 설계합니다.</h1>
+      <p>
+        김현우 · 슬롯 게임 기획자. NHN과 모카트리에서 슬롯 프로젝트의
+        시스템·매쓰·보상 구조를 설계하고 국내외 런칭 및 라이브 서비스에
+        참여했습니다. 다인크레스트에서는 소셜 카지노 앱의 메타 기획을
+        담당했습니다.
+      </p>
+      <div class="hero-tags">
+        <span>슬롯 개발 2022.08~현재</span>
+        <span>슬롯 12개 프로젝트</span>
+        <span>국내·글로벌 서비스 경험</span>
+      </div>
     </div>
-    
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
 
-        // Project details data
-        const projectDetails = {
-            project1: {
-                title: "BUMBLE BEE RUSH",
-                videoUrl: "https://www.youtube.com/embed/HomTNStLjoo",
-                videoId: "HomTNStLjoo",
-                description: "꿀벌을 테마로 한 케스케이딩 슬롯입니다. 연쇄 히트 시 배수가 계속 상승하고 사라지지 않는 '바닥 배수' 시스템을, 벌집에 꿀이 차오르는 테마로 시각화하여 연속적인 당첨의 재미를 극대화했습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "꿀벌 테마 및 케스케이딩 콘셉트 기획",
-                    "벌집 배수 시스템 및 멀티 와일드 피처 설계",
-                    "높은 변동성에 맞춘 매쓰 설계",
-                    "연속 히트의 기대감을 높이는 게임 플로우 디자인",
-                    "아트/사운드 팀과 협업하여 귀여운 꿀벌 테마 구현",
-                    "바이보너스 설계"
-                ]
-            },
-            project2: {
-                title: "FIRE VS ICE DEVILS",
-                videoUrl: "https://www.youtube.com/embed/g0y0TdRhulo",
-                videoId: "g0y0TdRhulo",
-                description: "불과 얼음 악마의 대립을 테마로 한 양방향 슬롯. 1, 5릴의 와일드 배수가 상승하는 규칙을 대립 구도로 시각화하고, 양방향 스탑의 기대감을 높이기 위해 릴 스탑 순서를 가운데가 가장 나중에 멈추도록 조정하여 긴장감을 극대화했습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "불과 얼음의 대립 콘셉트 및 양방향 히트 시스템 기획",
-                    "1, 5릴 배수 와일드 피처 상세 로직 설계",
-                    "대립적인 테마를 통한 직관적인 룰 전달",
-                    "배수 상승에 따른 기대감 고조를 위한 밸런싱",
-                    "높은 변동성에 맞춘 매쓰 설계",
-                    "바이보너스 설계"
-                ]
-            },
-            project11: {
-                title: "ZEUS LIGHTNING STRIKE",
-                videoUrl: null,
-                videoId: null,
-                description: "제우스의 번개와 함께 터지는 연쇄 히트의 짜릿함을 담은 케스케이딩 슬롯입니다. 프리스핀 중 특정 조건을 달성하면 심볼 배수가 활성화되고, 연속 히트 시 발동하는 번개 피처를 통해 높은 보상에 대한 기대감을 극대화했습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "심볼 레벨링 기획",
-                    "1000배 룰 추가 기획",
-                    "배수 및 추가 스핀 오브젝트 레벨링 기획"
-                ]
-            },
-            project12: {
-                title: "BOOK OF PHARAOH",
-                videoUrl: null,
-                videoId: null,
-                description: "고대 이집트 테마의 슬롯으로, 프리스핀에서 선택된 확장 심볼을 통해 큰 보상을 노릴 수 있습니다. 프리스핀에 진입할 때마다 컬렉션 게이지가 채워지며, 이를 모두 채우면 더욱 강력한 슈퍼 프리스핀이 발동되어 대박의 기대감을 선사합니다.",
-                contributions: [
-                    "폴리싱 담당으로 기획으로 참여한슬롯",
-                    "'Book of' 메커니즘과 컬렉션 시스템 결합 기획",
-                    "확장 심볼 및 슈퍼 프리스핀 보상 밸런싱",
-                    "컬레셕 연출 기획"
-                ]
-            },
-            project4: {
-                title: "GREAT BUFFALO RUSH",
-                videoUrl: "https://www.youtube.com/embed/N36RJA-9eO4",
-                videoId: "N36RJA-9eO4",
-                description: "특수 심볼이 일정 개수 등장할 때마다 상위 심볼이 버팔로 심볼로 변경되어, 큰 히트에 대한 기대감을 점진적으로 높여주는 방식으로 설계된 슬롯입니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "버팔로 테마 및 심볼 업그레이드 시스템 기획",
-                    "프리스핀 중 심볼 변경 로직 및 밸런싱",
-                    "점진적인 기대감 상승을 위한 연출 제안",
-                    "개발팀과 협업하여 심볼 변경 피처 구현",
-                    "중간 변동성에 맞춘 매쓰 설계"
-                ]
-            },
-            project3: {
-                title: "CAPTAIN TREASURE",
-                videoUrl: "https://www.youtube.com/embed/GmSUWaL804c",
-                videoId: "GmSUWaL804c",
-                description: "스핀을 통해 보물상자에 금화를 누적하고, 랜덤한 확률로 보물상자를 열어 모든 금화를 획득할 수 있는 팟 시스템 슬롯입니다. 프리스핀에서는 더 많은 금화를 획득할 수 있어 높은 기대감을 제공합니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "해적 테마 및 팟(Pot) 시스템 콘셉트 기획",
-                    "보물상자 금화 누적 및 획득 확률 설계",
-                    "프리스핀 중 금화 획득량 증가 밸런싱",
-                    "팟 피처의 기대감을 높이는 시각적 연출 제안",
-                    "아트 팀과 협업하여 역동적인 해적 테마 구현",
-                    "낮은 변동성의 매쓰 설계"
-                ]
-            },
-            project5: {
-                title: "BIG CHEESE BONANZA",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: "https://youtu.be/C5PELfkvSr0?si=_iSA8_AlgKxweuJI",
-                referenceDifferences: [
-                    "베이스와 프리 게임에서 쥐가 치즈를 획득하는 기능에 레벨링을 적용하여, 프리스핀에서의 기대감을 점진적으로 강화했습니다.",
-                    "'피버 타임'을 통해 프리스핀에 진입할 수 있는 기회를 제공하여 베이스 게임의 지루함을 덜고자 했습니다.",
-                    "리트리거 발생 조건을 직관적으로 파악할 수 있도록 UI 안내를 추가하여 편의성을 개선했습니다."
-                ],
-                description: "도둑쥐가 등장하여 치즈를 훔쳐 윈을 획득하는 슬롯입니다. 특히 프리스핀에서는 쥐가 더 많은 치즈를 훔칠 수 있어 큰 보상에 대한 기대감을 높여줍니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "도둑쥐 테마 및 콜렉트 피처 기획",
-                    "랜덤 이벤트 발생 확률 및 보상 설계",
-                    "프리스핀 중 '빅 치즈' 피처 기대감 증폭",
-                    "중간 변동성의 매쓰 설계",
-                    "피버타임, 프리 게임 별 바이보너스 설계"
-                ]
-            },
-             project6: {
-                title: "WANTED OUTLAWS",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: "https://youtu.be/2LIUVT4wtE0?si=6SYz3-nBm0sfXiYb",
-                referenceDifferences: [
-                    "프리 스핀에서만 배수를 얻는 방식과 달리, 베이스 게임에서부터 현상수배범을 통해 배수를 쌓아가는 빌드업의 재미를 추가했습니다.",
-                    "단순한 잭팟 보너스를, 테마에 몰입감을 더하는 '현상수배범 체포' 이벤트로 변경하여 현상금을 획득하는 재미를 구현했습니다."
-                ],
-                description: "서부 현상금을 테마로 한 링크 게임 슬롯입니다. 베이스 게임에서 현상수배범을 통해 배수를 쌓고, 링크 게임에서 열을 모두 채워 해당 배수를 획득하는 방식으로 설계되었습니다. 링크 게임 중 현상수배범을 체포하여 높은 보상을 획득하는 재미를 더했습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "서부 현상금 테마 및 링크 게임 콘셉트 기획",
-                    "베이스 게임 배수 누적 및 링크 게임 획득 로직 설계",
-                    "현상수배범 체포 이벤트 기획 및 보상 밸런싱",
-                    "높은 변동성의 매쓰 설계",
-                    "디스크의 배수 옵션에 따른 바이보너스 설계"
-                ]
-            },
-             project7: {
-                title: "CLOWN COIN",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: "https://youtu.be/mOfUWbb8xlo?si=oncdR2k9yHNLRgqx",
-                referenceDifferences: [
-                    "프리 게임 중에도 낮은 프리 스핀 수를 제공하는 프리 코인이 자주 등장하여 리트리거에 대한 경험을 자주 할 수 있게 설계했습니다.",
-                    "픽 보너스 게임 중 코인을 뒤집을 때 높은 등급도 항상 2개 등장하여 높은 잭팟에 대한 기대감과 니어미스를 느낄 수있게 설계했습니다."
-                ],
-                description: "코인을 통해 크레딧을 획득하거나 픽 보너스로 잭팟에 도전할 수 있습니다. 프리스핀에서는 더 많은 코인을 획득할 수 있습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "광대 테마 및 코인 피처 콘셉트 기획",
-                    "코인 획득 및 픽 보너스 진입 확률 설계",
-                    "프리스핀 중 코인 등장 빈도 및 보상 밸런싱",
-                    "낮은 변동성의 매쓰 설계"
-                ]
-            },
-             project8: {
-                title: "TRIPLE STAR",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: "https://youtu.be/A1gypLHJzRE?si=ozMhwgUFwsAu9l7l",
-                referenceDifferences: [
-                    "큰 금액 획득 이벤트에 고조되는 연출을 추가하여, 당첨에 대한 기대감과 '니어미스(near-miss)'의 아쉬움을 동시에 느낄 수 있도록 설계했습니다.",
-                    "3개의 상위 심볼 히트와 3개의 와일드 심볼 히트 연출에 차등을 두어, 더 높은 가치를 지닌 3-와일드 조합의 특별함을 강조했습니다."
-                ],
-                description: "클래식 슬롯의 단순함에 강력한 한 방을 더했습니다. 상위 심볼 또는 와일드 3종 당첨 시 100배 이상의 높은 보상을 경험할 수 있으며, 와일드 조합을 통해 일반 심볼 당첨의 재미도 놓치지 않도록 설계했습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "클래식 슬롯 테마 및 하이 리턴 콘셉트 기획",
-                    "와일드 심볼 조합 및 배당 설계",
-                    "단순한 룰과 높은 보상의 밸런싱",
-                    "중간 변동성의 매쓰 설계"
-                ]
-            },
-             project9: {
-                title: "BINGOING!",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: "https://youtu.be/ljNC-heoyR4?si=_7qnCQy8VS2JzrjP",
-                referenceDifferences: [
-                    "유도되는 스핀 횟수가 많은 맵 보너스 대신, 프리 게임 진입 시 특별 빙고 심볼을 경험할 수 있도록 설계했습니다.",
-                    "프리스핀에서 심볼 히트에 대한 경험도 부족하지 않게, 등장 가능한 와일드 심볼의 배수를 최대 10배까지 가능하게 설계했습니다."
-                ],
-                description: "스핀을 통해 빙고볼을 획득하여 보드를 채우고, 빙고를 완성하면 특별 보상을 획득하는 슬롯입니다. 프리스핀에서는 빙고 완성을 돕는 특수 심볼이 등장하여 재미를 더합니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "농장 테마 및 빙고 시스템 기획",
-                    "빙고 완성 확률 및 보상 밸런싱",
-                    "프리스핀 중 특수 빙고 심볼 기능 설계",
-                    "낮은 변동성의 매쓰 설계"
-                ]
-            },
-             project10: {
-                title: "MEGA 3 TOAD POT",
-                videoUrl: null,
-                videoId: null,
-                referenceUrl: [
-                    "https://youtu.be/2mwJtSyyyGk?si=7WLkcBf5r-kmLI0w",
-                    "https://youtu.be/Dt0DzOjMg8c?si=0_T7UNb0ZYDsWipg",
-                    "https://youtu.be/rbz91nMcXu0?si=qKTTvO_Nngk-PE-7"
-                ],
-                referenceDifferences: [
-                    "보너스 조합 경우의 수가 너무 많아 프리 게임 스펙을 제거하고 링크 게임만 두어 유저가 온전히 링크 게임에 집중할 수 있도록 구성(게임의 장점은 가져오면서 리소르를 줄임)",
-                    "피쳐가 없는 베이스 게임의 재미를 위해 빅 윈 이상의 풀 스택 심볼 히트를 보여주어 링크 게임 트리거 까지 버틸 수 있도록 설계"
-                ],
-                description: "멀티 릴로 링크 게임을 진행하거나 최종 정산에 배수가 적용되거나 휠 보너스를 진행하거나 여러 경우의 링크 게임 조합을 통해 다채로운 보너스 경험을 할 수 있습니다.",
-                contributions: [
-                    "슬롯 기획 담당자로 모든 부분 제작에 참여한 슬롯",
-                    "개구리 테마 및 3-Pot 시스템 기획",
-                    "각 팟의 보너스 피처 상세 설계",
-                    "보너스 조합에 따른 경우의 수에 따른 보상 설계",
-                    "중간 변동성의 매쓰 설계"
-                ]
-            }
-        };
+    <aside class="stat">
+      <small>CAREER AT A GLANCE</small>
+      <strong>슬롯 개발<br>2022.08 — 현재</strong>
+      <p>모카트리 2022.08–2023.08 / NHN 2023.09–현재</p>
+      <hr>
+      <div class="counts">
+        <div><b>6</b><span>런칭 완료</span></div>
+        <div><b>6</b><span>제작 완료</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
 
-        // Hover preview functions
-        function playPreview(projectId) {
-            const details = projectDetails[projectId];
-            if (!details || !details.videoUrl) return;
+<main id="main">
+<div class="wrap">
 
-            const img = document.getElementById(`img-${projectId}`);
-            const videoContainer = document.getElementById(`video-container-${projectId}`);
+<section id="requirements">
+  <div class="section-head">
+    <h2>채용 공고 필수 제출 항목</h2>
+    <p>슬롯 개발 기간과 프로젝트 참여 내역</p>
+  </div>
 
-            if (videoContainer.querySelector('iframe')) return; // Already playing
+  <div class="requirements">
+    <article class="req">
+      <span class="label">총 슬롯 개발 기간</span>
+      <h3>2022.08 — 현재</h3>
+      <p>
+        모카트리와 NHN에서 수행한 슬롯 프로젝트 개발 경력입니다.
+        다인크레스트의 메타 기획 기간은 슬롯 개발 기간에서 제외했습니다.
+      </p>
+      <a href="#career">경력 상세 보기</a>
+    </article>
 
-            img.style.opacity = '0';
+    <article class="req">
+      <span class="label">가장 최근 참여 프로젝트</span>
+      <h3 id="recentName"></h3>
+      <p id="recentPeriod"></p>
+      <p id="recentDescription"></p>
+      <a id="recentLink" href="#projects">프로젝트 상세 보기</a>
+    </article>
 
-            const iframe = document.createElement('iframe');
-            iframe.classList.add('w-full', 'h-full', 'opacity-0', 'transition-opacity', 'duration-300');
-            iframe.src = `${details.videoUrl}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=${details.videoId}`;
-            iframe.setAttribute('frameborder', '0');
-            iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-            iframe.setAttribute('allowfullscreen', '');
-            
-            videoContainer.appendChild(iframe);
-            
-            // Fade in the video
-            setTimeout(() => {
-                iframe.style.opacity = '1';
-            }, 50);
-        }
+    <article class="req">
+      <span class="label">가장 장기간 참여 프로젝트</span>
+      <h3 id="longestName"></h3>
+      <p id="longestPeriod"></p>
+      <p id="longestDescription"></p>
+      <a id="longestLink" href="#projects">프로젝트 상세 보기</a>
+    </article>
+  </div>
+</section>
 
-        function stopPreview(projectId) {
-            const details = projectDetails[projectId];
-            if (!details || !details.videoUrl) return;
-            
-            const img = document.getElementById(`img-${projectId}`);
-            const videoContainer = document.getElementById(`video-container-${projectId}`);
+<section id="career">
+  <div class="section-head">
+    <h2>경력 기술</h2>
+    <p>소셜 카지노 기획부터 슬롯 개발과 라이브 서비스까지</p>
+  </div>
 
-            img.style.opacity = '1';
-            videoContainer.innerHTML = ''; // Remove iframe, stopping the video
-        }
+  <div class="jobs">
+    <article class="job">
+      <time>2023.09 — 현재</time>
+      <div>
+        <h3>NHN</h3>
+        <small>PEBBLE CITY CASINO · 슬롯 개발</small>
+      </div>
+      <p>
+        <b>슬롯 기획:</b> 신규 콘셉트, 피처 및 게임 규칙,
+        RTP·변동성에 따른 보상 구조, 바이보너스 설계.
+        아트·사운드·개발팀과 제작 협업.
+        글로벌 소프트 런칭과 라이브 서비스 참여.
+      </p>
+    </article>
 
-        // Modal functions
-        const modal = document.getElementById('project-modal');
-        const modalContent = document.getElementById('modal-content');
+    <article class="job">
+      <time>2022.08 — 2023.08</time>
+      <div>
+        <h3>모카트리</h3>
+        <small>GOLDWING CASINO · 슬롯 개발</small>
+      </div>
+      <p>
+        <b>슬롯·웹보드 메타 기획:</b> Great Buffalo Rush와
+        Captain Treasure의 시스템·매쓰 설계.
+        국내·글로벌 라이브 서비스 참여.
+      </p>
+    </article>
 
-        function openModal(projectId) {
-            const details = projectDetails[projectId];
-            if (!details) return;
+    <article class="job">
+      <time>2021.04 — 2022.05</time>
+      <div>
+        <h3>다인크레스트</h3>
+        <small>JACKPOT CREST · 메타 기획</small>
+      </div>
+      <p>
+        <b>소셜 카지노 메타 기획:</b>
+        앱의 메타 콘텐츠와 시스템 기획.
+        이 기간은 위 슬롯 개발 경력에 포함하지 않았습니다.
+      </p>
+    </article>
+  </div>
+</section>
 
-            const hasVideo = !!details.videoUrl;
+<section id="projects">
+  <div class="section-head">
+    <h2>프로젝트 사례</h2>
+    <p>설계 의도, 담당 역할 및 실제 기여 내용</p>
+  </div>
 
-            let contentHTML = `
-                <h3 class="text-3xl font-bold text-white mb-4">${details.title}</h3>
-                <p class="text-gray-400 mb-6">${details.description}</p>
-                <h4 class="text-xl font-semibold text-amber-400 mb-3">주요 기여</h4>
-                <ul class="list-disc list-inside text-gray-300 space-y-2 mb-6">
-                    ${details.contributions.map(item => `<li>${item}</li>`).join('')}
-                </ul>
-            `;
+  <div class="cases">
+    <article class="case">
+      <div class="cover">
+        <img
+          src="https://img.youtube.com/vi/HomTNStLjoo/hqdefault.jpg"
+          alt="Bumble Bee Rush 플레이 영상 썸네일">
+        <a href="https://www.youtube.com/watch?v=HomTNStLjoo"
+           target="_blank" rel="noopener noreferrer">플레이 영상</a>
+      </div>
+      <div class="body">
+        <span class="pill">NHN · 런칭 완료</span>
+        <h3>Bumble Bee Rush</h3>
+        <p class="sub">케스케이딩 · 바닥 배수 · 멀티 와일드</p>
+        <dl>
+          <dt>설계 목표</dt>
+          <dd>연쇄 히트와 배수 상승의 기대감을 명확한 플레이 흐름으로 연결</dd>
+          <dt>주요 기여</dt>
+          <dd>
+            벌집 바닥 배수, 멀티 와일드,
+            고변동성 매쓰 및 바이보너스 설계.
+            아트·사운드 협업.
+          </dd>
+        </dl>
+        <button type="button" data-open="bumble">상세 기여 보기</button>
+      </div>
+    </article>
 
-            if (details.referenceUrl) {
-                const urls = Array.isArray(details.referenceUrl) ? details.referenceUrl : [details.referenceUrl];
-                contentHTML += `
-                <div class="mb-6">
-                    <h4 class="text-xl font-semibold text-amber-400 mb-3">레퍼런스</h4>
-                    <div class="flex flex-col space-y-2">
-                        ${urls.map(url => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline break-all">${url}</a>`).join('')}
-                    </div>
-                </div>
-                `;
-            }
-            
-            if (Array.isArray(details.referenceDifferences)) {
-                 contentHTML += `
-                <div>
-                    <h4 class="text-xl font-semibold text-amber-400 mb-3">레퍼런스와 차별점</h4>
-                    <ul class="list-disc list-inside text-gray-400 space-y-2">
-                        ${details.referenceDifferences.map(item => `<li>${item}</li>`).join('')}
-                    </ul>
-                </div>
-                `;
-            }
+    <article class="case">
+      <div class="cover">
+        <img
+          src="https://img.youtube.com/vi/g0y0TdRhulo/hqdefault.jpg"
+          alt="Fire vs Ice Devils 플레이 영상 썸네일">
+        <a href="https://www.youtube.com/watch?v=g0y0TdRhulo"
+           target="_blank" rel="noopener noreferrer">플레이 영상</a>
+      </div>
+      <div class="body">
+        <span class="pill">NHN · 런칭 완료</span>
+        <h3>Fire vs Ice Devils</h3>
+        <p class="sub">양방향 히트 · 1·5릴 배수 와일드</p>
+        <dl>
+          <dt>설계 목표</dt>
+          <dd>양방향 규칙과 배수 상승 구조를 직관적으로 전달</dd>
+          <dt>주요 기여</dt>
+          <dd>
+            불·얼음 대립 구도, 배수 와일드 로직,
+            중앙 릴이 마지막에 멈추는 스탑 순서,
+            고변동성 매쓰 설계.
+          </dd>
+        </dl>
+        <button type="button" data-open="fire">상세 기여 보기</button>
+      </div>
+    </article>
+  </div>
 
-            modalContent.innerHTML = `
-                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
-                </button>
-                
-                ${hasVideo ? 
-                `<div class="w-full aspect-video bg-black rounded-t-lg">
-                    <iframe 
-                        class="w-full h-full rounded-t-lg"
-                        src="${details.videoUrl}?autoplay=1&modestbranding=1&rel=0" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>` : ''}
+  <div class="section-head" style="margin-top:34px">
+    <h2>전체 슬롯 프로젝트</h2>
+    <p>제작 완료와 런칭 완료를 구분해 표시했습니다.</p>
+  </div>
 
-                <div class="p-8">
-                    ${contentHTML}
-                </div>
-            `;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
+  <div class="filters" aria-label="프로젝트 필터">
+    <button class="active" data-filter="all" aria-pressed="true">전체 12</button>
+    <button data-filter="launch" aria-pressed="false">런칭 완료 6</button>
+    <button data-filter="production" aria-pressed="false">제작 완료 6</button>
+    <select id="company" aria-label="회사별 보기">
+      <option value="all">전체 회사</option>
+      <option value="NHN">NHN</option>
+      <option value="모카트리">모카트리</option>
+    </select>
+  </div>
 
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = 'auto';
-            // Stop video when closing modal
-            const iframe = modalContent.querySelector('iframe');
-            if (iframe) {
-                iframe.src = '';
-            }
-            modalContent.innerHTML = '';
-        }
-        
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
+  <div class="projects" id="projectList"></div>
+  <p id="empty" hidden>해당하는 프로젝트가 없습니다.</p>
+  <p id="resultCount" aria-live="polite"></p>
+</section>
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-    </script>
+<section id="skills">
+  <div class="section-head">
+    <h2>직무 역량</h2>
+    <p>공고의 요구 역량과 연결되는 실제 업무 경험</p>
+  </div>
+
+  <div class="skills">
+    <article class="skill">
+      <h3>슬롯·카지노 게임 이해</h3>
+      <p>
+        케스케이딩, 링크, 팟, 확장 심볼 등
+        다양한 슬롯 규칙을 프로젝트에 적용했습니다.
+      </p>
+      <ul>
+        <li>슬롯 12건: 런칭 완료 6건, 제작 완료 6건</li>
+        <li>소셜 카지노 메타 기획 경험</li>
+      </ul>
+    </article>
+
+    <article class="skill">
+      <h3>수리·밸런싱</h3>
+      <p>
+        RTP, 변동성, 확률, 페이테이블과
+        바이보너스의 설계 경험을 보유하고 있습니다.
+      </p>
+      <ul>
+        <li>고·중·저변동성 프로젝트별 매쓰 설계</li>
+        <li>보상 단계 및 피처 진입 확률 설계</li>
+      </ul>
+    </article>
+
+    <article class="skill">
+      <h3>런칭·협업·문서화</h3>
+      <p>
+        국내·글로벌 서비스 경험과 개발·아트·사운드 팀 협업
+        사례를 프로젝트별 기여 사항에 기록했습니다.
+      </p>
+      <ul>
+        <li>Excel, Jira, Confluence, Unity, SourceTree</li>
+        <li>기획서·시뮬레이션 로직 등 게임 규칙 문서화</li>
+        <li id="englishItem" hidden></li>
+      </ul>
+    </article>
+
+    <article class="skill">
+      <h3>AI 활용</h3>
+      <p>
+        제안서 구조화, 시장 조사, 기획 검토와
+        심볼 이미지 제작에 생성형 AI를 활용했습니다.
+      </p>
+      <ul>
+        <li>ChatGPT, Gemini, Claude, NotebookLM</li>
+        <li>제안서 작성 및 기획 검토에 AI 활용</li>
+        <li id="orchestrationItem" hidden></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<footer class="end">김현우 · 슬롯 게임 기획 경력기술서</footer>
+</div>
+</main>
+
+<script>
+/*
+  제출 전 반드시 아래 네 칸을 실제 이력으로 채워주세요.
+
+  recentId: 최근 참여 프로젝트의 id
+  recentPeriod: 실제 참여 기간
+  longestId: 가장 오래 참여한 프로젝트의 id
+  longestPeriod: 실제 참여 기간
+
+  사용할 수 있는 id:
+  bumble, fire, zeus, pharaoh, buffalo, captain,
+  cheese, outlaws, clown, triple, bingo, toad
+
+  영어·1인 오케스트레이션 경험은 실제 사례가 있을 때만 입력하세요.
+*/
+const APPLICATION = {
+  recentId: '',
+  recentPeriod: '',
+  longestId: '',
+  longestPeriod: '',
+  englishEvidence: '',
+  orchestrationEvidence: ''
+};
+
+const P = [
+  {
+    id:'bumble',
+    n:'Bumble Bee Rush',
+    c:'NHN',
+    s:'launch',
+    m:'케스케이딩 · 바닥 배수 · 멀티 와일드',
+    v:'높음',
+    d:'벌집에 꿀이 차오르는 테마와 연쇄 히트에 따라 상승하는 바닥 배수를 연결했습니다.',
+    w:[
+      '꿀벌 테마 및 케스케이딩 콘셉트 기획',
+      '벌집 배수 시스템·멀티 와일드·게임 플로우 설계',
+      '고변동성 매쓰·바이보너스 설계, 아트·사운드 팀 협업'
+    ],
+    video:'HomTNStLjoo'
+  },
+  {
+    id:'fire',
+    n:'Fire vs Ice Devils',
+    c:'NHN',
+    s:'launch',
+    m:'양방향 히트 · 배수 와일드',
+    v:'높음',
+    d:'불과 얼음의 대립을 1·5릴 와일드 배수의 상승 규칙으로 표현했습니다.',
+    w:[
+      '양방향 히트 시스템과 배수 와일드 로직 설계',
+      '중앙 릴이 마지막에 멈추는 릴 스탑 순서 기획',
+      '고변동성 매쓰와 바이보너스 설계'
+    ],
+    video:'g0y0TdRhulo'
+  },
+  {
+    id:'zeus',
+    n:'Zeus Lightning Strike',
+    c:'NHN',
+    s:'launch',
+    m:'케스케이딩 · 심볼 배수 · 프리스핀',
+    v:'미기재',
+    d:'프리스핀 중 조건부 심볼 배수 활성화와 연속 히트 시 번개 피처를 결합했습니다.',
+    w:[
+      '심볼 레벨링 기획',
+      '1000배 룰 추가 기획',
+      '배수 및 추가 스핀 오브젝트 레벨링 기획'
+    ]
+  },
+  {
+    id:'pharaoh',
+    n:'Book of Pharaoh',
+    c:'NHN',
+    s:'launch',
+    m:'확장 심볼 · 컬렉션 · 슈퍼 프리스핀',
+    v:'미기재',
+    d:'확장 심볼과 컬렉션 게이지를 결합하여 슈퍼 프리스핀으로 이어지는 슬롯입니다.',
+    w:[
+      '폴리싱 기획 담당',
+      'Book of 메커니즘과 컬렉션 시스템 결합',
+      '확장 심볼·슈퍼 프리스핀 보상 밸런싱 및 컬렉션 연출 기획'
+    ]
+  },
+  {
+    id:'buffalo',
+    n:'Great Buffalo Rush',
+    c:'모카트리',
+    s:'launch',
+    m:'심볼 변환 · 프리스핀',
+    v:'중간',
+    d:'특수 심볼 등장에 따라 하이 심볼이 버팔로 심볼로 변경됩니다.',
+    w:[
+      '버팔로 테마와 심볼 업그레이드 시스템 기획',
+      '프리스핀 중 심볼 변환 로직 및 밸런싱',
+      '중변동성 매쓰 설계와 개발팀 협업'
+    ],
+    video:'N36RJA-9eO4'
+  },
+  {
+    id:'captain',
+    n:'Captain Treasure',
+    c:'모카트리',
+    s:'launch',
+    m:'팟 · 보물상자 · 프리스핀',
+    v:'낮음',
+    d:'보물상자에 금화를 누적하고 랜덤 확률로 보상을 획득하는 팟 시스템입니다.',
+    w:[
+      '해적 테마·팟 시스템 콘셉트 기획',
+      '금화 누적과 획득 확률, 프리스핀 보상 설계',
+      '저변동성 매쓰 설계 및 아트팀 협업'
+    ],
+    video:'GmSUWaL804c'
+  },
+  {
+    id:'cheese',
+    n:'Big Cheese Bonanza',
+    c:'NHN',
+    s:'production',
+    m:'콜렉트 · 피버타임 · 프리스핀',
+    v:'중간',
+    d:'도둑쥐가 치즈를 모아 보상으로 연결하는 콜렉트 슬롯입니다.',
+    w:[
+      '콜렉트 피처와 랜덤 이벤트 확률·보상 설계',
+      '피버타임과 프리 게임 바이보너스 설계',
+      '중변동성 매쓰, 리트리거 UI 안내 기획'
+    ]
+  },
+  {
+    id:'outlaws',
+    n:'Wanted Outlaws',
+    c:'NHN',
+    s:'production',
+    m:'링크 게임 · 배수 디스크 · 현상금',
+    v:'높음',
+    d:'베이스 게임에서 누적한 배수를 링크 게임에서 획득하는 구조입니다.',
+    w:[
+      '배수 누적 및 링크 게임 획득 로직 설계',
+      '현상수배범 체포 이벤트와 보상 밸런싱',
+      '고변동성 매쓰 및 배수 디스크별 바이보너스 설계'
+    ]
+  },
+  {
+    id:'clown',
+    n:'Clown Coin',
+    c:'NHN',
+    s:'production',
+    m:'코인 · 픽 보너스 · 프리스핀',
+    v:'낮음',
+    d:'코인으로 크레딧을 획득하거나 픽 보너스로 잭팟에 도전합니다.',
+    w:[
+      '코인 피처와 픽 보너스 진입 확률 설계',
+      '프리스핀 코인 등장 빈도 및 보상 밸런싱',
+      '저변동성 매쓰 설계'
+    ]
+  },
+  {
+    id:'triple',
+    n:'Triple Star',
+    c:'NHN',
+    s:'production',
+    m:'클래식 · 와일드 조합 · 배당',
+    v:'중간',
+    d:'상위 심볼 또는 와일드 3종 조합으로 고배당 경험을 제공하는 클래식 슬롯입니다.',
+    w:[
+      '하이 리턴 콘셉트와 와일드 조합·배당 설계',
+      '3상위 심볼과 3와일드 히트 연출 차등화',
+      '중변동성 매쓰 설계'
+    ]
+  },
+  {
+    id:'bingo',
+    n:'Bingoing!',
+    c:'NHN',
+    s:'production',
+    m:'빙고 보드 · 특수 심볼 · 프리스핀',
+    v:'낮음',
+    d:'빙고볼을 모아 보드를 완성하면 특별 보상을 획득합니다.',
+    w:[
+      '농장 테마·빙고 시스템 기획',
+      '빙고 완성 확률과 프리스핀 특수 빙고 심볼 설계',
+      '저변동성 매쓰 설계'
+    ]
+  },
+  {
+    id:'toad',
+    n:'Mega 3 Toad Pot',
+    c:'NHN',
+    s:'production',
+    m:'3-Pot · 멀티 릴 링크 · 휠 보너스',
+    v:'중간',
+    d:'세 가지 팟과 멀티 릴·배수·휠을 조합한 링크 게임 슬롯입니다.',
+    w:[
+      '각 팟의 보너스 피처와 조합별 보상 설계',
+      '링크 게임 중심으로 제작 범위 구성',
+      '중변동성 매쓰 및 베이스 게임 풀스택 히트 기획'
+    ]
+  }
+];
+
+const list = document.querySelector('#projectList');
+
+list.innerHTML = P.map(p => `
+  <details class="project"
+           id="p-${p.id}"
+           data-status="${p.s}"
+           data-company="${p.c}">
+    <summary>
+      <span>
+        <strong>${p.n}</strong>
+        <small>
+          ${p.c} ·
+          ${p.c === 'NHN' ? 'PEBBLE CITY CASINO' : 'GOLDWING CASINO'}
+        </small>
+      </span>
+      <span class="system">${p.m}</span>
+      <span class="vol">${p.v}</span>
+      <span class="status ${p.s === 'production' ? 'made' : ''}">
+        ${p.s === 'launch' ? '런칭 완료' : '제작 완료'}
+      </span>
+    </summary>
+
+    <div class="detail">
+      <div>
+        <h4>프로젝트 설명</h4>
+        <p>${p.d}</p>
+        ${p.video ? `
+          <p style="margin-top:12px">
+            <a href="https://www.youtube.com/watch?v=${p.video}"
+               target="_blank" rel="noopener noreferrer">
+              실제 플레이 영상 보기
+            </a>
+          </p>` : ''}
+      </div>
+      <div>
+        <h4>주요 기여 사항</h4>
+        <ul>${p.w.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+  </details>
+`).join('');
+
+function fillCase(prefix, id, period) {
+  const project = P.find(x => x.id === id);
+
+  document.querySelector('#' + prefix + 'Name').textContent =
+    project ? project.n : '프로젝트 선택 필요';
+
+  document.querySelector('#' + prefix + 'Period').innerHTML =
+    period
+      ? '참여 기간: ' + period
+      : '<span class="verify">참여 기간 입력 필요</span>';
+
+  document.querySelector('#' + prefix + 'Description').textContent =
+    project
+      ? project.d
+      : '최근·최장기 프로젝트는 기존 목록만으로 확정할 수 없습니다.';
+
+  document.querySelector('#' + prefix + 'Link').href =
+    project ? '#p-' + project.id : '#projects';
+}
+
+for (const [key, id] of [
+  ['englishEvidence', 'englishItem'],
+  ['orchestrationEvidence', 'orchestrationItem']
+]) {
+  if (APPLICATION[key].trim()) {
+    const item = document.getElementById(id);
+    item.textContent = APPLICATION[key];
+    item.hidden = false;
+  }
+}
+
+fillCase('recent', APPLICATION.recentId, APPLICATION.recentPeriod);
+fillCase('longest', APPLICATION.longestId, APPLICATION.longestPeriod);
+
+let filter = 'all';
+let company = 'all';
+
+function render() {
+  let count = 0;
+
+  document.querySelectorAll('.project').forEach(el => {
+    el.hidden =
+      (filter !== 'all' && el.dataset.status !== filter) ||
+      (company !== 'all' && el.dataset.company !== company);
+
+    if (!el.hidden) count++;
+  });
+
+  document.querySelector('#empty').hidden = count !== 0;
+  document.querySelector('#resultCount').textContent = count + '개 프로젝트';
+
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active);
+  });
+}
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    render();
+  });
+});
+
+document.querySelector('#company').addEventListener('change', event => {
+  company = event.target.value;
+  render();
+});
+
+document.querySelectorAll('[data-open]').forEach(button => {
+  button.addEventListener('click', () => {
+    filter = 'all';
+    company = 'all';
+    document.querySelector('#company').value = 'all';
+    render();
+
+    const target = document.querySelector('#p-' + button.dataset.open);
+    target.open = true;
+    target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+let printState = [];
+
+window.addEventListener('beforeprint', () => {
+  printState = [...document.querySelectorAll('.project')].map(el => ({
+    hidden:el.hidden,
+    open:el.open
+  }));
+
+  document.querySelectorAll('.project').forEach(el => {
+    el.hidden = false;
+    el.open = true;
+  });
+});
+
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('.project').forEach((el, index) => {
+    el.hidden = printState[index].hidden;
+    el.open = printState[index].open;
+  });
+});
+
+render();
+</script>
 </body>
 </html>
